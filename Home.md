@@ -6,4 +6,4 @@ For TIRSPEC instrument related details visit: [TIRSPEC Webpage](http://web.tifr.
 
 Table of contents
 * [Cookbook of Tips and Tricks](https://github.com/indiajoe/TIRSPEC/wiki/Cookbook-of-Tips-and-Tricks)
-
+* [Understanding the files created in pipeline](https://github.com/indiajoe/TIRSPEC/wiki/Understanding-various-I-O-files-of-pipeline)
