@@ -1,5 +1,12 @@
 # Tips and Tricks
 
+###0) Save all the steps done in a reduction attempt###
+Before you start reduction of a source. Run the script command as shown in the example below
+
+`script LogOfMyReductionOfM31.txt`
+
+This command will will save everything that is typed or printed in that terminal to the file  _LogOfMyReductionOfM31.txt_ while you are reducing data. At the end of reduction, press **Cntrl+D** to stop and exit the recording.
+
 ###1)  List all the observations done so far on a particular object###
 Say, you are looking for a source with keyword M31 in it. 
 
