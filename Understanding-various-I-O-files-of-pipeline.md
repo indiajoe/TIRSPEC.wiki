@@ -193,7 +193,7 @@ Input files
 
 Output files
 * OUTPUTDIR/night/image+xymatch.out  # Output of xyxymatch iraf task
-* OUTPUTDIR/night/image+Sources.coo  # geoxytran transformed coordinates
+* OUTPUTDIR/night/image+Source.coo  # geoxytran transformed coordinates
 * OUTPUTDIR/night/image+GoodStars.coo  # geoxytran transformed coordinates
 * OUTPUTDIR/night/image+BlankSky.coo  # geoxytran transformed coordinates
 * OUTPUTDIR/night/image+qphotinput.txt  # geoxytran transformed coordinates
