@@ -1,6 +1,8 @@
 TIRSPEC data reduction pipeline heavily depends on standard astronomy python modules and IRAF. This page will help you install all these dependencies required to run pipeline.
 
-If you already have installed the python modules mentioned below. You only have to update them to latest version. Which can be done by the command `pip install -U YourModuleNameHere`
+If you already have installed the python modules mentioned below. You only have to update them to latest version. Which can be done by the command 
+
+`pip install -U YourModuleNameHere`
 
 # All in one package: Ureka
 You could try installing all the required pakages together by installing the Ureka bundle provided by stcsi  http://ssb.stsci.edu/ureka/
