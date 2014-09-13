@@ -20,7 +20,9 @@ Note: Never change the _Slope-_ prefix as well and _filenumber_ in the filename 
 
 **Step seven :** Open the .conf file and edit the parameters in it. Parameters in it are self explanatory. If not, see the TIRSPECscript.conf section in the page [here](https://github.com/indiajoe/TIRSPEC/wiki/Understanding-various-I-O-files-of-pipeline).
 
-**Step eight :** cd to _MotherDirectory/_ in terminal. And run the TIRSPECdataReduction.py script with your edited .conf file as 1st argument.
+**Step eight (optional):** If you are doing spectroscopy. Extract the contents in data.tar.gz into the _MotherDirectory/_. They contain wavelength calibrated Argon lamps and Vega template.
+
+**Step nine :** cd to _MotherDirectory/_ in terminal. And run the TIRSPECdataReduction.py script with your edited .conf file as 1st argument.
 
 
 That is all. See the [Cookbook of Tips and Tricks](https://github.com/indiajoe/TIRSPEC/wiki/Cookbook-of-Tips-and-Tricks) page from some useful tips and tricks.
