@@ -3,7 +3,7 @@
 1. [How to give Regular Expression input for the Flats/Argon?][flatregex]
 2. [Pros and Cons of Cross Dispersed spectrum][XdispSpec]
 
-[flatregex]: https://github.com/indiajoe/TIRSPEC/wiki/FAQ  "Flat Regex"
+[flatregex]: https://github.com/indiajoe/TIRSPEC/wiki/FAQ#1-how-to-give-regular-expression-input-for-the-flatsargon  "Flat Regex"
 ### 1. How to give Regular Expression input for the Flats/Argon? ###
 A typical input request by the pipeline for selecting flat is shown below.
 > "Enter regular Expression for the flat of filters ('JOS', 'G','L2')(default: .\*Continu.\*)"
@@ -18,7 +18,7 @@ But usually we don't want Continuum flats taken for other objects in same filter
 For example   `.*Continu.* 220 330`
 Will select all the files which has the string "Continu" in it, and filenumber in the range 220 to 330, and also same filter configuration.
 
-[XdispSpec]: https://github.com/indiajoe/TIRSPEC/wiki/FAQ  "XDispersed Mode"
+[XdispSpec]: https://github.com/indiajoe/TIRSPEC/wiki/FAQ#2-pros-and-cons-of-cross-dispersed-spectrum  "XDispersed Mode"
 ### 2. Pros and Cons of Cross Dispersed spectrum ###
 You have to use short slits for YJ and HK cross dispersed mode. (slit names starting with S).
 
