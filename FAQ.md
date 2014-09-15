@@ -3,6 +3,9 @@
 
 1. [How to give Regular Expression input for the Flats/Argon?][flatregex]
 2. [Pros and Cons of Cross Dispersed spectrum][XdispSpec]
+3. [Should we edit login.cl before running the pipeline?][logincl]
+4. [How do I rename some raw images before reduction?][renaming]
+5. [How do I specify my favourite text editor?][texteditor]
 
 [flatregex]: https://github.com/indiajoe/TIRSPEC/wiki/FAQ#1-how-to-give-regular-expression-input-for-the-flatsargon  "Flat Regex"
 ### 1. How to give Regular Expression input for the Flats/Argon? ###
@@ -34,3 +37,38 @@ Disadvantage:
 1. Net throughput is less by a factor of 3. So one will have to give more exposure time for good S/N ratio than single order mode. If magnitude is less than ~7, then S/N will not be a problem.
 
 [Back to Top][FAQuesitonLists]
+
+[logincl]: https://github.com/indiajoe/TIRSPEC/wiki/FAQ#3-should-we-edit-logincl-before-running-the-pipeline  "login.cl file"
+### 3. Should we edit login.cl before running the pipeline ###
+**Yes**.
+login.cl file should be there in iraf directory of your home directory. ie`~/iraf/login.cl`
+You should also remove the \# of the following line and set it to imt1024.
+
+`set     stdimage        = imt1024 `
+
+This is due to a bug in ds9 - iraf v2.16 interaction. You get correct coordinates with imexam only when this image size setting is given in login.cl.
+ 
+[Back to Top][FAQuesitonLists]
+
+[renaming]: https://github.com/indiajoe/TIRSPEC/wiki/FAQ#4-How-do-i-rename-some-raw-images-before-reduction  "Renaming files"
+### 4. How do I rename some raw images before reduction? ###
+Just renaming the filenames alone will not do. One has to update the SlopeimagesLog.txt file also.
+For doing safe renaming in bulk, cd to the night's directory and run `RenameImgs.sh`.
+
+This will open the SlopeimagesLog.txt in a text editor in which you can edit the filenames and save and close. The script will rename the edited filenames accordingly.
+
+Remember to backup your data before doing operations like renaming.
+
+[Back to Top][FAQuesitonLists]
+
+[texteditor]: https://github.com/indiajoe/TIRSPEC/wiki/FAQ#5-how-do-i-specify-my-favourite-text-editor  "Text Editor"
+### 5. How do I specify my favourite text editor?###
+It is important that whatever text editor you use, it should be opening in blocking mode. So that the execution of the script will be paused till you save and close the editor.
+
+Following are the ways you can specify some of the commonly used text editors.
+* Emacs : `"emacs -nw" `
+* vi    : `"vi"`
+* gedit : `"gedit -w"`
+* nano  : `"nano"`
+ 
+[Back to Top][FAQuesitonLists] 
