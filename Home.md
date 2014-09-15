@@ -9,3 +9,4 @@ Table of contents
 * [Getting Started](https://github.com/indiajoe/TIRSPEC/wiki/Getting-Started)
 * [Cookbook of Tips and Tricks](https://github.com/indiajoe/TIRSPEC/wiki/Cookbook-of-Tips-and-Tricks)
 * [Understanding the files created in pipeline](https://github.com/indiajoe/TIRSPEC/wiki/Understanding-various-I-O-files-of-pipeline)
+* [FAQ](https://github.com/indiajoe/TIRSPEC/wiki/FAQ)
