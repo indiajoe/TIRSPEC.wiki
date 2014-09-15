@@ -1,3 +1,4 @@
+[FAQuesitonLists]: https://github.com/indiajoe/TIRSPEC/wiki/FAQ#frequently-asked-questions-faq "List of FAQs"
 ## Frequently Asked Questions (FAQ) ##
 
 1. [How to give Regular Expression input for the Flats/Argon?][flatregex]
@@ -13,11 +14,12 @@ Typically we name spectroscopic flats with "Continuum" filename. (Argon lamp spe
 Hence when you give `.*Continu.*` to select filenames which match that regular expression.
 The code will pick all the files observed in same filter setup which has "Continu" string in it.
 
-But usually we don't want Continuum flats taken for other objects in same filter also to be included. That is why there is an option to give a range of filenumbers. Open SlopeimagesLog.txt of that night and find out the range of filenumbers correspond to this source. After that, you can give the lower limit and upper limit of filenumbers along with .*Continu.*
+But usually we don't want Continuum flats taken for other objects in same filter also to be included. That is why there is an option to give a range of filenumbers. Open SlopeimagesLog.txt of that night and find out the range of filenumbers correspond to this source. After that, you can give the lower limit and upper limit of filenumbers along with `.*Continu.*`
 
 For example   `.*Continu.* 220 330`
 Will select all the files which has the string "Continu" in it, and filenumber in the range 220 to 330, and also same filter configuration.
 
+[Back to Top][FAQuesitonLists]
 [XdispSpec]: https://github.com/indiajoe/TIRSPEC/wiki/FAQ#2-pros-and-cons-of-cross-dispersed-spectrum  "XDispersed Mode"
 ### 2. Pros and Cons of Cross Dispersed spectrum ###
 You have to use short slits for YJ and HK cross dispersed mode. (slit names starting with S).
@@ -30,3 +32,5 @@ Advantage :
 Disadvantage: 
 
 1. Net throughput is less by a factor of 3. So one will have to give more exposure time for good S/N ratio than single order mode. If magnitude is less than ~7, then S/N will not be a problem.
+
+[Back to Top][FAQuesitonLists]
