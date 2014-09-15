@@ -50,7 +50,7 @@ This is due to a bug in ds9 - iraf v2.16 interaction. You get correct coordinate
  
 [Back to Top][FAQuesitonLists]
 
-[renaming]: https://github.com/indiajoe/TIRSPEC/wiki/FAQ#4-How-do-i-rename-some-raw-images-before-reduction  "Renaming files"
+[renaming]: https://github.com/indiajoe/TIRSPEC/wiki/FAQ#4-how-do-i-rename-some-raw-images-before-reduction  "Renaming files"
 ### 4. How do I rename some raw images before reduction? ###
 Just renaming the filenames alone will not do. One has to update the SlopeimagesLog.txt file also.
 For doing safe renaming in bulk, cd to the night's directory and run `RenameImgs.sh`.
