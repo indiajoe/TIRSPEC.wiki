@@ -77,4 +77,8 @@ Following are the ways you can specify some of the commonly used text editors.
 ### 6. Why do we have to give `.*filename.*` instead of `*filename*` in regexp?###
 `.*` is the standard regular expression which python follows for matching any character multiple number of times. It is equivalent to `*` in shell terminal. Hence in python, instead of `*filename*` one should follow the standard regexp, ie. `.*filename.*` to match filenames containing the string `filename` in it.
 
+For more details on other features of python regexp see [PythonReDoc](https://docs.python.org/2/library/re.html), [ReHowTo](https://docs.python.org/2/howto/regex.html).
+
+You can use the power of Regexp to select any complicated pattern of filenames you want in pipeline.
+
 [Back to Top][FAQuesitonLists] 
