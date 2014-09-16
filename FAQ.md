@@ -6,6 +6,7 @@
 3. [Should we edit login.cl before running the pipeline?][logincl]
 4. [How do I rename some raw images before reduction?][renaming]
 5. [How do I specify my favourite text editor?][texteditor]
+6. [Why do we have to give `.*filename.*` instead of `*filename*` in regexp?][pyregex]
 
 [flatregex]: https://github.com/indiajoe/TIRSPEC/wiki/FAQ#1-how-to-give-regular-expression-input-for-the-flatsargon  "Flat Regex"
 ### 1. How to give Regular Expression input for the Flats/Argon? ###
@@ -71,4 +72,9 @@ Following are the ways you can specify some of the commonly used text editors.
 * gedit : `"gedit -w"`
 * nano  : `"nano"`
  
+[Back to Top][FAQuesitonLists] 
+
+### 6. Why do we have to give `.*filename.*` instead of `*filename*` in regexp?###
+`.*` is the standard regular expression which python follows for matching any character multiple number of times. It is equivalent to `*` in shell terminal. Hence in python, instead of `*filename*` one should follow the standard regexp, ie. `.*filename.*` to match filenames containing the string `filename` in it.
+
 [Back to Top][FAQuesitonLists] 
