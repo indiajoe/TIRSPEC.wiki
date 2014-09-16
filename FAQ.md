@@ -73,7 +73,7 @@ Following are the ways you can specify some of the commonly used text editors.
 * nano  : `"nano"`
  
 [Back to Top][FAQuesitonLists] 
-
+[pyregex]:https://github.com/indiajoe/TIRSPEC/wiki/FAQ#6-why-do-we-have-to-give-filename-instead-of-filename-in-regexp "Python regex"
 ### 6. Why do we have to give `.*filename.*` instead of `*filename*` in regexp?###
 `.*` is the standard regular expression which python follows for matching any character multiple number of times. It is equivalent to `*` in shell terminal. Hence in python, instead of `*filename*` one should follow the standard regexp, ie. `.*filename.*` to match filenames containing the string `filename` in it.
 
