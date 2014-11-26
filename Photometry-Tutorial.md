@@ -1,5 +1,7 @@
 In this page we will guide you through an example of on how to run the photometry pipeline.
 
+##Obtaining Data
+
 We will do photometry of Standard stars in AS40 field of Hunt et al 1998. You can download the data from here : [TIRSPECTutorialData.tar.gz](https://drive.google.com/file/d/0B7lhjArL8VfLVTdCWGZSVHpYakk/view?usp=sharing)
 
 Extract the tar.gz file and keep your night in some location. Say `~/TIRSPECdata/`
@@ -11,6 +13,9 @@ Extract the tar.gz file and keep your night in some location. Say `~/TIRSPECdata
 Also download and extract the latest version of the tirspec pipeline from [here](https://github.com/indiajoe/TIRSPEC/tarball/master) .
 
 All the codes you need for pipeline are in `CodesForUser/` directory in the downloaded pipeline tar ball.
+
+##Editing the .conf file
+
 You can copy and rename the _TIRSPECscript.conf_ file to _~/TIRSPECdata/TIRSPECscript_AS40.conf_
 This will help you later find the configuration file you used for this particular reduction.
 
@@ -20,8 +25,14 @@ Open _TIRSPECscript_AS40.conf_ in your favourite text editor and edit the follow
 
 >OUTPUT= TIRSPECPhotometry_Of_AS40.txt
 
+If you don't have emacs installed on your machine, you can also change the following line to your favourite editor. (See [FAQ](https://indiajoe.github.io/TIRSPEC/Pipeline/FAQ/#5-how-do-i-specify-my-favourite-text-editor) for more examples)
+
+>TEXTEDITOR= "vi"
+
 Now, you are ready to run the pipeline. We will be reducing AS40 images in _20140212_ directory. 
 You can open the file `20140212/SlopeimagesLog.txt` to see the list of images we will be reducing.
+
+##Starting the pipeline
 
 You have to run the pipeline code from the directory which contains directory of nights.
 >$ cd ~/TIRSPECdata/
@@ -41,14 +52,11 @@ You should see a following output, requesting you to enter the list of tasks to 
                                               Data Reduction Pipeline...
     
     ----------
-    IMP: All outputs of this run will be written to the directory /mnt/sdb1/ReCreatedDataTIRSPEC/IRAS06068_Reduction
+    IMP: All outputs of this run will be written to the directory /home/joe/TIRSPECdata/Photometry_of_AS40
     
-    WARNING : Output directory /mnt/sdb1/ReCreatedDataTIRSPEC/IRAS06068_Reduction already exists.
-     Everything inside it will be overwritten. Be warned...
-
-     Very Very Important: Backup your files first. Don't proceed without backup.
+    Very Very Important: Backup your files first. Don't proceed without backup.
     
-     ---------------- Welcome to TIRSPEC ESC[91m Photometry ESC[0m Script --------------- 
+     ---------------- Welcome to TIRSPEC Photometry Script --------------- 
     
     Enter the Serial numbers (space separated if more than one task in succession) 
     
@@ -77,7 +85,8 @@ You should see a following output, requesting you to enter the list of tasks to 
     Steps you have already finished : Nothing...
     Enter the list : 
 
-Here we shall start with the first task 1
+### Task 1 (Selection of frames to reduce)
+Here we shall start with the first task 1  (You can also give all the tasks `1 2 3 4 5 6 7 8 9` together, but for this tutorial we shall run one at a time.) 
 
     Enter the list : 1
 
@@ -116,4 +125,15 @@ You can either use the target frames itself for flat fielding, or in this tutori
     Enter Regular Expression for the flat of filters ('KS', 'OPEN', 'OPEN') (default: .*AS40.*) : *.Flat.*
     Edit, save (if required) and close the Flat/Argon/Sky list associations for this night :20140212
     Press Enter to continue...
+
+After you press enter, it will open a text file with first column containing your target filenames and the remaining columns the associated flat frames which will be used.
+
+You can simply close this file and the pipeline will continue to execute the remaining tasks, The file table is shown at this stage just so that you can verify everything is proceeding as you expected. If you feel like changing something, before closing, make the changes and save the file.
+
+At the end of each run of pipeline it will print 
+
+    All tasks over....Enjoy!!!
+
+### Task 2 (Manually inspect and accept/reject object images)
+Rerun the previous command, but this time when it prompts for the task to execute give *2*
 
