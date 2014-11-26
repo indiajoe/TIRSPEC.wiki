@@ -1,4 +1,6 @@
-In this page we will guide you through an example of on how to run the photometry pipeline.
+#Photometry Tutorial#
+
+In this page we will guide you through an example on how to run the photometry pipeline.
 
 Each step in the following flowchart is split into independent tasks. The steps with human face need human interaction to run.
 ![Photometry-pipeline-flowchart](https://indiajoe.github.io/TIRSPEC/Pipeline/imgs/PhotometryPipeline.png)
@@ -7,11 +9,11 @@ Each step in the following flowchart is split into independent tasks. The steps 
 
 We will do photometry of Standard stars in AS40 field of Hunt et al 1998. You can download the data from here : [TIRSPECTutorialData.tar.gz](https://drive.google.com/file/d/0B7lhjArL8VfLVTdCWGZSVHpYakk/view?usp=sharing)
 
-Extract the tar.gz file and keep your night in some location. Say `~/TIRSPECdata/`
+Extract the tar.gz file and keep your nights in some location. Say `~/TIRSPECdata/`
 
 >$ ls ~/TIRSPECdata/
 >
->   20140212/
+>   20131102/  20140212/
 
 Also download and extract the latest version of the tirspec pipeline from [here](https://github.com/indiajoe/TIRSPEC/tarball/master) .
 
@@ -131,7 +133,7 @@ You can either use the target frames itself for flat fielding, or in this tutori
 
 After you press enter, it will open a text file with first column containing your target filenames and the remaining columns the associated flat frames which will be used.
 
-You can simply close this file and the pipeline will continue to execute the remaining tasks, The file table is shown at this stage just so that you can verify everything is proceeding as you expected. If you feel like changing something, before closing, make the changes and save the file.
+You can close this file and the pipeline will continue to execute the remaining tasks, The file table is shown at this stage just so that you can verify everything is proceeding as you expected. If you feel like changing something, before closing, make the changes and save the file.
 
 At the end of each run of pipeline it will print 
 
@@ -185,7 +187,7 @@ Once all images in that night are over, it will display all the images as set of
 At this stage it will also display images one by one, You can give `acceptall` to accept all the flats blindly of this night, `acceptallnights` to accept all flats from all nights.
 To be safe, type `aa`  to accept the displayed image.
 
-Tip: Use up arrow to get previously typed entry.
+_Tip: Use up arrow to get previously typed entry._
 
 ### Task 4 (Combine images in a Dither, apply Flat , Sky correction, Bad pixel interpolation)
 
@@ -224,6 +226,6 @@ If all you wanted was final reduced images you can stop at this task, you need t
     RUNNING TASK:9  Do Photometry 
 
 The output file `Photometry_of_AS40/TIRSPECPhotometry_Of_AS40.txt` will be created with a summary of the **instrumental** magnitudes.
-And a full output including errors etc in machine readable format with `|` delimiter will be written to `Photometry_of_AS40/TIRSPECPhotometry_Of_AS40.txt_FullOutput.txt` . You can open this file in `libreoffice calc` with delimiter other=`|` to read the content of the output in a tabular form.
+A full output including errors etc in machine readable format with `|` delimiter will be written to `Photometry_of_AS40/TIRSPECPhotometry_Of_AS40.txt_FullOutput.txt` . You can open this file in `libreoffice calc` with delimiter other=`|` to read the content of the output in a tabular form.
 
-LibreOffice Calc Tip: Use Data->Filter->AutoFilter to select the outputs based on filter. This is extremely useful while dealing with many nights of data.
+_LibreOffice Calc Tip: Use Data->Filter->AutoFilter to select the outputs based on filter. This is extremely useful while dealing with many nights of data._
