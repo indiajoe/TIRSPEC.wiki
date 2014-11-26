@@ -1,5 +1,8 @@
 In this page we will guide you through an example of on how to run the photometry pipeline.
 
+Each step in the following flowchart is split into independent tasks. The steps with human face need human interaction to run.
+![Photometry-pipeline-flowchart](https://indiajoe.github.io/TIRSPEC/Pipeline/imgs/PhotometryPipeline.png)
+
 ##Obtaining Data
 
 We will do photometry of Standard stars in AS40 field of Hunt et al 1998. You can download the data from here : [TIRSPECTutorialData.tar.gz](https://drive.google.com/file/d/0B7lhjArL8VfLVTdCWGZSVHpYakk/view?usp=sharing)
@@ -92,12 +95,12 @@ Here we shall start with the first task 1  (You can also give all the tasks `1 2
 
     RUNNING TASK:1  Selection of object frames to reduce 
 
-    Enter the directories to analyse (default: 20140212) :    
+    Enter the directories to analyse (default: 20131102,20140212) :    
 
 Here we enter all the directories your target source was observed in comma separated format.
 Right now we have only one night data
 
-    Enter the directories to analyse (default: 20140212) : 20140212
+    Enter the directories to analyse (default: 20131102,20140212) : 20140212
     ----------
     For Regular Expression rules See: http://docs.python.org/2/howto/regex.html#regex-howto
     Some examples of typical input are shown below
@@ -135,5 +138,92 @@ At the end of each run of pipeline it will print
     All tasks over....Enjoy!!!
 
 ### Task 2 (Manually inspect and accept/reject object images)
-Rerun the previous command, but this time when it prompts for the task to execute give *2*
+Rerun the previous command, but this time when it prompts for the task to execute give `2`
 
+    Enter the list : 2
+    RUNNING TASK:2  Manually inspect and reject object images by displaying one by one to classify 
+
+    Enter the directories to analyse (default: 20140212) :
+
+You can press Enter to accept the default
+It will start opening you target source raw images one by one image in ds9.
+
+Press `a` and then `q` over one good central star for selecting image.  
+In case a bad frame comes up, Press `q` without pressing `a` to discard the image.
+![imexam-cursor](https://indiajoe.github.io/TIRSPEC/Pipeline/imgs/imexamMark.png)
+
+Once all images in that night are over, it will display all the images as set of paragraphs in text editor, you can add or delete space in between them if you need to manually edit the detected dithered sets.
+
+    We have made the selected list of images in /home/joe/TIRSPECdata/Photometry_of_AS40/20140212/AllObjects2Combine.List 
+    Add blank lines between file names to prevent them from median combining. 
+    Remove the blank line between file names, which you want to combine.
+    Press Enter to continue...
+
+### Task 3 (Manually inspect and accept/reject Flats/Sky/Argons)
+
+    Enter the list : 3
+    RUNNING TASK:3  Manually inspect and reject Flats/Sky/Argons by displaying one by one
+    Enter the directories to analyse (default: 20140212) :
+
+
+    Working on night : 20140212
+    -*--*--*--*--*--*--*--*-
+    Files in:/home/joe/TIRSPECdata/Photometry_of_AS40/20140212/AllObjects-Flat.List
+    -*--*--*--*--*--*--*--*-
+    -----
+    To skip all the remaining verifications, you can enter following two options
+    acceptall       # Accept all remaining images in this night
+    acceptallnights # Accept all images in all remaining nights
+    Use the above two options only when you are sure all the images are good. Do not use them if you are not sure.
+    -----
+    For the science image: Slope-AS40-??.fits
+    z1=16.55243 z2=26.27585
+    20140212/Flat-J-*.fits
+    Enter "r" to reject, "ra" to reject always in future, "aa" to always accept in future:
+
+
+At this stage it will also display images one by one, You can give `acceptall` to accept all the flats blindly of this night, `acceptallnights` to accept all flats from all nights.
+To be safe, type `aa`  to accept the displayed image.
+
+Tip: Use up arrow to get previously typed entry.
+
+### Task 4 (Combine images in a Dither, apply Flat , Sky correction, Bad pixel interpolation)
+
+    Enter the list : 4
+    RUNNING TASK:4  Combine images in a Dither [,subtract sky], apply Flat Correction and Bad pixel interpolation
+
+It will automatically do Flat correction, sky subtraction if you had asked for it, and also combine images in each dither position.
+
+### Task 5 (Align and combine dithers)
+
+    Enter the list : 5
+    RUNNING TASK:5  Align and combine combined images of each Dither in Photometry data 
+
+    Press _a_ over a few (~ 4 or 5) good stars to align, u can press s also, but DONT press r
+
+For each set of filter in a night it will display the first dither position image and you have to press `a` over a few good stars. These star's coordinates will be used for automatically aligning remaining frames of that night in that that filter.  
+So after selecting a few stars you can press `q` to continue to next filter/night data.
+
+### Task 6 (Final Reduced Images list)
+
+    Enter the list : 6
+    RUNNING TASK:6  Make the list of images, Images4Photo.in to do Photometry 
+
+If all you wanted was final reduced images you can stop at this task, you need to proceed further if you need to do photometry of the sources in the field.
+
+### Task 7 (Selecting objects of interest)
+    Enter the list : 7
+    RUNNING TASK:7  Select Stars and Sky region of the field on first image 
+
+### Task 8 (Create Sextractor and bright star list files)
+    Enter the list : 8
+    RUNNING TASK:8  Create Sextracter config file & coordinate output of first image in this directory 
+
+### Task 9 (Do Photometry)
+    Enter the list : 9
+    RUNNING TASK:9  Do Photometry 
+
+The output file `Photometry_of_AS40/TIRSPECPhotometry_Of_AS40.txt` will be created with a summary of the **instrumental** magnitudes.
+And a full output including errors etc in machine readable format with `|` delimiter will be written to `Photometry_of_AS40/TIRSPECPhotometry_Of_AS40.txt_FullOutput.txt` . You can open this file in `libreoffice calc` with delimiter other=`|` to read the content of the output in a tabular form.
+
+LibreOffice Calc Tip: Use Data->Filter->AutoFilter to select the outputs based on filter. This is extremely useful while dealing with many nights of data.
