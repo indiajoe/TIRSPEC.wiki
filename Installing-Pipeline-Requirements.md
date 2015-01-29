@@ -43,7 +43,10 @@ This is because TIRSPEC images are 1024x1024.
 
 ### Sextractor
 Sextractor is a powerful tool for automated star extraction from the image.
-Download the latest version from http://www.astromatic.net/software/sextractor
+
+`sudo apt-get install sextractor   # On Ubuntu/Debian`
+
+Or alternatively, download the latest version from http://www.astromatic.net/software/sextractor
 
 Installation is straight forward and simply like any other standard gnu/linux packages.
 
@@ -63,7 +66,6 @@ If you are getting stuck at an error related to fftw in the `./configure` step, 
 
  This feature is anyway not needed for our pipeline.
 
-PS: Do not install sextractor from ubuntu's repository. Their sextractor's binary has a bug!
 
 ## Python modules
 Python will the there most likely by default in all gnu/linux computers. So you have to install only the required modules.
