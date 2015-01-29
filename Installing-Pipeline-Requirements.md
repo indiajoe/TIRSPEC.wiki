@@ -44,9 +44,9 @@ This is because TIRSPEC images are 1024x1024.
 ### Sextractor
 Sextractor is a powerful tool for automated star extraction from the image.
 
-`sudo apt-get install sextractor   # On Ubuntu/Debian`
+`sudo apt-get install sextractor   # On Ubuntu 14.04 or higher`
 
-Or alternatively, download the latest version from http://www.astromatic.net/software/sextractor
+In old versions of ubuntu, there is a bug in sextractor binary, so alternatively, download the latest version from http://www.astromatic.net/software/sextractor
 
 Installation is straight forward and simply like any other standard gnu/linux packages.
 
