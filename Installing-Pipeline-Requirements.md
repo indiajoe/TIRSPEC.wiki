@@ -70,6 +70,10 @@ If you are getting stuck at an error related to fftw in the `./configure` step, 
 ## Python modules
 Python will the there most likely by default in all gnu/linux computers. So you have to install only the required modules.
 
+You will have to install python-dev for installing numpy
+
+`sudo apt-get install python-dev  # On Ubuntu`
+
 pip is the best repository to install latest version of python modules.
 
 Hence, if pip command is missing in your terminal. Install pip first.
