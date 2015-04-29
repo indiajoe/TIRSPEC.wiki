@@ -74,6 +74,12 @@ You will have to install python-dev for installing numpy
 
 `sudo apt-get install python-dev  # On Ubuntu`
 
+For faster numpy and scipy ATLAS library is advised
+
+`sudo apt-get install liblapack-dev libblas-dev libatlas-dev libatlas3gf-base # On Ubuntu/Debian`
+
+`sudo yum install atlas atlas-devel lapack-devel blas-devel  # For Fedora`
+
 pip is the best repository to install latest version of python modules.
 
 Hence, if pip command is missing in your terminal. Install pip first.
