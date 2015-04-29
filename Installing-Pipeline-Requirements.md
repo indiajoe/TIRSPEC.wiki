@@ -76,7 +76,7 @@ You will have to install python-dev for installing numpy
 
 For faster numpy and scipy ATLAS library is advised
 
-`sudo apt-get install liblapack-dev libblas-dev libatlas-dev libatlas3gf-base # On Ubuntu/Debian`
+`sudo apt-get install liblapack-dev libblas-dev libatlas-dev libatlas3gf-base # On Ubuntu`
 
 `sudo yum install atlas atlas-devel lapack-devel blas-devel  # For Fedora`
 
