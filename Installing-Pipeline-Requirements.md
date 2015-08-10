@@ -13,6 +13,7 @@ But many modules inside it are old. so after installtion, you will have to give 
 * `pip install -U astropy`
 * `pip install -U matplotlib`
 * `pip install -U ipython[all]`
+* `pip install -U specutils`
 
 You will still have to install sextractor separately as mentioned below.
 
@@ -121,6 +122,11 @@ Ipython is a very neat and useful terminal for interactive use of python. It is 
 This is a very important astronomy module used heavily in pipeline. It is important to install the latest version.
 
 `sudo pip install -U astropy`
+
+### specutils
+This module will be the future for spectrum manipulation.
+
+`sudo pip install -U specutils`
 
 ### pyraf
 This module is needed to call IRAF binaries from python.
