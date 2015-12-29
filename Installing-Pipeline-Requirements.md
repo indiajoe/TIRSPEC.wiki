@@ -30,7 +30,7 @@ Extract and run `./install` script as superuser.
 
 See the page below for detailed example of how to do it.
 
-http://www.astronomy.ohio-state.edu/~khan/iraf/iraf_step_by_step_installation
+http://www.astronomy.ohio-state.edu/~khan/iraf/iraf_step_by_step_installation_64bit
 
 PS: Beware of old webpages which provides instruction to install older versions of iraf like 2.14. They are very different, and not to be used now.
 
