@@ -7,7 +7,7 @@ The flowchart below shows the main steps involved in spectroscopic reduction. Ea
 
 ##Obtaining Data
 
-We will do spectroscopy of two spectroscopic standard stars. You can download the data from here : [TIRSPECTutorialData.tar.gz](https://drive.google.com/file/d/0B7lhjArL8VfLVTdCWGZSVHpYakk/view?usp=sharing)
+We will do spectroscopy of two spectroscopic standard stars. You can download the data from here : [TIRSPECTutorialData.tar.gz](https://drive.google.com/file/d/0B7lhjArL8VfLRTZpNENRMUpraEU/view?usp=sharing)
 
 Extract the tar.gz file and keep your nights in some location. Say `~/TIRSPECdata/`
 
